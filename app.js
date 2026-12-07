@@ -183,6 +183,10 @@ async function start() {
 
 // access code screen (a light lock: keeps casual visitors out; the code is checked by its SHA-256 hash)
 const CODE_HASH = '9a82df261f048ce88222133bc2f018befdd82107588a033343c40b84bca32e71';
+// one-time guest codes: each works once in a browser; remove the hash from this list to cancel the code everywhere
+const GUEST_HASHES = ['a15d07e87a6c949e20a60e791cb64088cdb518f39c914a699c6d8e4fa219896f'];
+function guestUsed(h) { try { return localStorage.getItem('used-' + h) === '1'; } catch (e) { return false; } }
+function markGuestUsed(h) { try { localStorage.setItem('used-' + h, '1'); } catch (e) {} }
 async function sha256(s) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -191,7 +195,11 @@ async function sha256(s) {
   document.body.classList.add('locked');
   $('gate-form').addEventListener('submit', async e => {
     e.preventDefault();
-    if (await sha256($('gate-code').value.trim()) === CODE_HASH) {
+    const h = await sha256($('gate-code').value.trim());
+    const guest = GUEST_HASHES.includes(h);
+    if (guest && guestUsed(h)) { $('gate-err').textContent = 'קוד האורח הזה כבר נוצל'; $('gate-code').select(); return; }
+    if (h === CODE_HASH || guest) {
+      if (guest) markGuestUsed(h);
       $('gate').remove(); document.body.classList.remove('locked'); start();
     } else { $('gate-err').textContent = 'הקוד שגוי, נסו שוב'; $('gate-code').select(); }
   });

@@ -187,14 +187,11 @@ async function sha256(s) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
-function unlocked() { try { return localStorage.getItem('rashi-ok') === CODE_HASH; } catch (e) { return false; } }
-if (unlocked()) { $('gate').remove(); start(); }
-else {
+{  // asked again on every visit and every refresh (nothing is remembered)
   document.body.classList.add('locked');
   $('gate-form').addEventListener('submit', async e => {
     e.preventDefault();
     if (await sha256($('gate-code').value.trim()) === CODE_HASH) {
-      try { localStorage.setItem('rashi-ok', CODE_HASH); } catch (e) {}
       $('gate').remove(); document.body.classList.remove('locked'); start();
     } else { $('gate-err').textContent = 'הקוד שגוי, נסו שוב'; $('gate-code').select(); }
   });

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רש"י בקול</title>
+<meta name="description" content="פירוש רש&quot;י על חמשה חומשי תורה, בהקראה עם טקסט מנוקד">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate" class="gate">
+  <form id="gate-form" class="gate-box">
+    <h2>רש"י <span>בקול</span></h2>
+    <p>כדי להיכנס לאתר יש להקליד את קוד הכניסה</p>
+    <input id="gate-code" type="password" autocomplete="current-password" aria-label="קוד כניסה" placeholder="קוד כניסה">
+    <button type="submit">כניסה</button>
+    <div id="gate-err" class="gate-err" role="alert"></div>
+  </form>
+</div>
+<header>
+  <h1>רש"י <span>בקול</span></h1>
+  <p>פירוש רש"י על חמשה חומשי תורה, בהקראה</p>
+</header>
+
+<nav>
+  <select id="sel-book" aria-label="חומש"></select>
+  <select id="sel-parsha" aria-label="פרשה"></select>
+  <select id="sel-chapter" aria-label="פרק"></select>
+</nav>
+
+<main>
+  <div class="chapter-title" id="chapter-title"></div>
+  <div class="ornament">✦ ✦ ✦</div>
+  <p class="hint" id="hint">לחיצה על דיבור המתחיל מתחילה את ההקראה ממנו</p>
+  <div id="content"></div>
+  <div class="chapter-nav">
+    <button id="prev-ch">→ הפרק הקודם</button>
+    <button id="next-ch">הפרק הבא ←</button>
+  </div>
+</main>
+
+<footer>הטקסט המנוקד: <a href="https://he.wikisource.org/wiki/%D7%A8%D7%A9%22%D7%99_%D7%9E%D7%A0%D7%95%D7%A7%D7%93_%D7%A2%D7%9C_%D7%94%D7%9E%D7%A7%D7%A8%D7%90" target="_blank" rel="noopener">ויקיטקסט</a></footer>
+
+<div class="player">
+  <div class="player-in">
+    <button class="skip" id="fwd" title="10 שניות קדימה" aria-label="10 שניות קדימה">+10</button>
+    <button class="play" id="play" aria-label="נגן">▶</button>
+    <button class="skip" id="back" title="10 שניות אחורה" aria-label="10 שניות אחורה">-10</button>
+    <div class="bar">
+      <div class="lbl" id="lbl"></div>
+      <div class="track" id="track"><i id="fill"></i></div>
+      <div class="times"><span id="t-cur">0:00</span><span id="t-dur">0:00</span></div>
+    </div>
+    <select class="speed" id="speed" aria-label="מהירות">
+      <option value="0.75">×0.75</option>
+      <option value="1" selected>×1</option>
+      <option value="1.25">×1.25</option>
+      <option value="1.5">×1.5</option>
+    </select>
+  </div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
